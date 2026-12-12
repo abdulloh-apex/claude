@@ -369,6 +369,29 @@ a { color: var(--p-gemini); }
 .danger { background: none; border: 0; color: var(--danger); padding-left: 0; }
 .settings-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
 
+/* ---------- lock screen ---------- */
+.lock { display: none; }
+body.locked .app { visibility: hidden; }
+body.locked .lock {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 24px;
+  background: var(--side-bg); color: var(--side-ink);
+}
+.lock-card { width: min(340px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lock-mark { width: 44px; height: 44px; box-shadow: 0 0 40px 10px rgba(242, 182, 48, .4); margin-bottom: 18px; }
+.lock-title { font-family: var(--display); font-weight: 700; font-size: 38px; letter-spacing: -.02em; margin: 0 0 22px; }
+.lock-label { color: var(--side-muted); font-size: 15px; margin-bottom: 8px; }
+.lock-card input {
+  width: 100%; text-align: center; font-size: 18px; letter-spacing: .08em;
+  background: var(--side-hover); color: var(--side-ink);
+  border: 1px solid #3B4272; border-radius: 12px; padding: 12px 14px;
+}
+.lock-card input:focus { outline: none; border-color: var(--lamp); }
+.lock-card input.wrong { border-color: #FF8C85; animation: shake .35s; }
+.lock-error { min-height: 1.5em; margin: 8px 0 10px; color: #FF8C85; font-size: 15px; }
+.lock-btn { width: 100%; padding: 11px 22px; font-size: 16px; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 130px; transform: translateX(-50%);

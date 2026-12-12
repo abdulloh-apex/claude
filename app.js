@@ -1242,9 +1242,51 @@ function wire() {
   $("#deleteAll").addEventListener("click", deleteAllChats);
 }
 
+/* ================= password lock ================= */
+
+// Only a fingerprint (SHA-256 hash) of the password is stored here, so the
+// password itself can't be read from this public code.
+const LOCK_SALT = "lumen-lock:";
+const LOCK_HASH = "318205ba7a7d195519cf4cd36c575dc2934fe6d0d606383dfdcd991cc8a2b8b5";
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function unlock() {
+  return new Promise((resolve) => {
+    let saved = null;
+    try { saved = sessionStorage.getItem("lumen.unlocked"); } catch { /* blocked */ }
+    if (saved === LOCK_HASH) { document.body.classList.remove("locked"); resolve(); return; }
+    const form = $("#lockForm");
+    const input = $("#lockInput");
+    const error = $("#lockError");
+    input.focus();
+    input.addEventListener("input", () => { error.textContent = ""; input.classList.remove("wrong"); });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hash = await sha256(LOCK_SALT + input.value);
+      if (hash === LOCK_HASH) {
+        try { sessionStorage.setItem("lumen.unlocked", LOCK_HASH); } catch { /* blocked */ }
+        document.body.classList.remove("locked");
+        input.value = "";
+        resolve();
+      } else {
+        error.textContent = "Wrong password. Try again.";
+        input.classList.remove("wrong");
+        void input.offsetWidth; // restart the shake
+        input.classList.add("wrong");
+        input.select();
+      }
+    });
+  });
+}
+
 /* ================= start ================= */
 
 async function start() {
+  await unlock();
   wire();
   await checkGPU();
   try {

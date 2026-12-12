@@ -15,6 +15,10 @@ You can upload pictures and PDFs, pick a model, choose how hard it thinks (Effor
 3. Pick the **main** branch and the **/ (root)** folder, then click **Save**.
 4. After a minute or two, the site is live at `https://<your-username>.github.io/claude/`.
 
+## Password
+
+The site asks for a password when you open it. Only a fingerprint (hash) of the password is in the code, not the password itself. This keeps casual visitors out, but it is not strong security: someone who knows how to code could get past it. Your keys and chats are still only in your own browser.
+
 ## Where things are saved
 
 Your API keys, settings and chats stay in your own browser (localStorage and IndexedDB). They are never put in this repository, and other people who open the site can't see them. Clearing your browser data deletes them.

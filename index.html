@@ -14,7 +14,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="locked">
+  <div class="lock" id="lock">
+    <form class="lock-card" id="lockForm" autocomplete="off">
+      <span class="brand-mark lock-mark" aria-hidden="true"></span>
+      <h1 class="lock-title">Lumen</h1>
+      <label class="lock-label" for="lockInput">Enter the password</label>
+      <input type="password" id="lockInput" autocomplete="current-password" spellcheck="false" autofocus>
+      <p class="lock-error" id="lockError" role="alert"></p>
+      <button class="primary lock-btn" type="submit">Unlock</button>
+    </form>
+  </div>
+
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Chats">
       <div class="brand">
