@@ -6,7 +6,7 @@ A chat website where you choose where the AI runs:
 - **Gemini**: free with daily limits. Get a key at [Google AI Studio](https://aistudio.google.com/apikey).
 - **Claude**: paid per message. Get an API key in the [Claude Console](https://console.anthropic.com/settings/keys). A Claude Pro plan does not include API use.
 
-You can upload pictures and PDFs, pick a model, choose how hard it thinks (Effort), and go back to old chats.
+You can upload pictures and PDFs, share a picture of one of your tabs (Chrome or Edge on a computer), pick a model, choose how hard it thinks (Effort), and go back to old chats.
 
 ## Publish with GitHub Pages
 

@@ -1067,6 +1067,46 @@ async function addFiles(files) {
   renderPending();
 }
 
+// Takes one picture of a tab the user picks. Nothing is recorded after that.
+async function shareTab() {
+  if (!navigator.mediaDevices?.getDisplayMedia) { toast("This browser can't share tabs. Use Chrome or Edge on a computer."); return; }
+  if (state.pending.length >= 10) { toast("You can add up to 10 files to one message."); return; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: "browser" }, audio: false,
+      selfBrowserSurface: "exclude", surfaceSwitching: "exclude", preferCurrentTab: false,
+    });
+  } catch (e) {
+    if (e.name !== "NotAllowedError" && e.name !== "AbortError") toast("Couldn't share the tab: " + e.message);
+    return;
+  }
+  try {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.srcObject = stream;
+    await video.play();
+    await new Promise((r) => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(() => r()) : setTimeout(r, 300)));
+    const w = video.videoWidth;
+    const h = video.videoHeight;
+    if (!w || !h) throw new Error("the picture was empty");
+    const scale = Math.min(1, 1568 / Math.max(w, h));
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * scale);
+    c.height = Math.round(h * scale);
+    c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+    state.pending.push({ kind: "image", name: "Tab picture", mime: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] });
+    renderPending();
+    toast("Tab picture added. Ask your question and send.");
+    $("#input").focus();
+  } catch (e) {
+    toast("Couldn't take a picture of the tab: " + e.message);
+  } finally {
+    stream.getTracks().forEach((t) => t.stop());
+  }
+}
+
 function renderPending() {
   const box = $("#pending");
   box.hidden = !state.pending.length;
@@ -1184,6 +1224,8 @@ function wire() {
     if (files.length) { e.preventDefault(); addFiles(files); }
   });
   $("#fileInput").addEventListener("change", (e) => { addFiles([...e.target.files]); e.target.value = ""; });
+  if (navigator.mediaDevices?.getDisplayMedia && !touch) $("#shareTab").hidden = false;
+  $("#shareTab").addEventListener("click", shareTab);
 
   const zone = $("#dropZone");
   const main = document.querySelector(".main");

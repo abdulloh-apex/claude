@@ -394,7 +394,7 @@ body.locked .lock {
 
 /* ---------- toast ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: 130px; transform: translateX(-50%);
+  position: fixed; left: 50%; top: 72px; transform: translateX(-50%);
   background: var(--side-bg); color: var(--side-ink);
   padding: 10px 16px; border-radius: 12px; font-size: 15px; box-shadow: var(--shadow);
   border: 1px solid var(--side-active);
