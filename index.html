@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumen</title>
+  <meta name="description" content="Chat with AI on your own device, with Gemini, or with Claude. Upload pictures and PDFs.">
+  <meta name="theme-color" content="#1C2140">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Chats">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Lumen</span>
+      </div>
+      <button class="new-chat" id="newChat" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+      <nav class="history" id="history" aria-label="Chat history"></nav>
+      <button class="sidebar-settings" id="openSettings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Settings and keys
+      </button>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open chat list" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="picker" id="picker">
+          <button class="picker-btn" id="pickerBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="dot" id="pickerDot"></span>
+            <span class="picker-label" id="pickerLabel">Choose a model</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="picker-pop" id="pickerPop" role="listbox" aria-label="Models" hidden></div>
+        </div>
+
+        <label class="effort" title="How hard the AI thinks before it answers">
+          <span>Effort</span>
+          <select id="effort">
+            <option value="auto">Auto</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="max">Max</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="thread" id="thread" aria-live="polite">
+        <div class="thread-inner" id="threadInner"></div>
+      </section>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="composer-box" id="dropZone">
+          <div class="pending" id="pending" hidden></div>
+          <p class="composer-note" id="composerNote" hidden></p>
+          <div class="composer-row">
+            <label class="icon-btn attach" title="Add pictures or PDFs">
+              <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" multiple>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+              <span class="sr-only">Add pictures or PDFs</span>
+            </label>
+            <textarea id="input" rows="1" placeholder="Message Lumen" aria-label="Message"></textarea>
+            <button class="send" id="sendBtn" type="submit" aria-label="Send">
+              <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="fineprint">AI can be wrong. Check important facts.</p>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="settings" id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <header class="settings-head">
+        <h2 id="settingsTitle">Settings and keys</h2>
+        <button class="icon-btn" type="button" id="closeSettings" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <p class="settings-intro">Your keys and chats are saved only in this browser. Nobody else who opens this site can see or use them.</p>
+
+      <fieldset>
+        <legend><span class="dot" data-p="gemini"></span>Gemini key</legend>
+        <p class="hint">Free, with daily limits. Google may use free-tier chats to improve its products, so don't upload private files. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key</a></p>
+        <div class="key-row">
+          <input type="password" id="geminiKey" placeholder="Paste your Gemini API key" spellcheck="false" autocomplete="off">
+          <button type="button" class="ghost show-key" data-for="geminiKey">Show</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="dot" data-p="claude"></span>Claude key</legend>
+        <p class="hint">Paid per message, separate from a Claude Pro plan. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key in the Claude Console</a></p>
+        <div class="key-row">
+          <input type="password" id="claudeKey" placeholder="Paste your Claude API key" spellcheck="false" autocomplete="off">
+          <button type="button" class="ghost show-key" data-for="claudeKey">Show</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="dot" data-p="local"></span>On this device</legend>
+        <p class="hint" id="gpuStatus">Checking whether this browser can run AI…</p>
+        <label class="check"><input type="checkbox" id="showAllLocal"> Show every local model, not just the best ones</label>
+        <button type="button" class="ghost" id="clearModels">Delete downloaded models</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Instructions for every chat</legend>
+        <p class="hint">Optional. For example: "Answer in simple English" or "Keep answers short".</p>
+        <textarea id="systemPrompt" rows="3"></textarea>
+      </fieldset>
+
+      <footer class="settings-foot">
+        <button type="button" class="danger" id="deleteAll">Delete all chats</button>
+        <button class="primary" value="save" id="saveSettings">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
