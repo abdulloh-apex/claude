@@ -207,10 +207,10 @@
 
   async function getCoords(city) {
     if (city) {
-      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=' + encodeURIComponent(city));
+      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&name=' + encodeURIComponent(city.split(',')[0].trim()));
       const j = await r.json();
       if (!j.results || !j.results[0]) throw new Error('nocity');
-      const p = j.results[0];
+      const p = j.results.find(x => x.country_code === 'US') || j.results[0];
       return { lat: p.latitude, lon: p.longitude, name: p.name };
     }
     return new Promise((res, rej) => {
@@ -225,7 +225,7 @@
     try { c = await getCoords(city || S.city); }
     catch (e) {
       if (e.message === 'nocity') return respond(`I couldn't find a place called ${city}, ${callMe()}.`);
-      try { c = await getCoords('Horsham, Pennsylvania'); c.name = 'Horsham'; } catch { return respond(`The weather service isn't answering, ${callMe()}.`); }
+      c = { lat: 40.178, lon: -75.128, name: 'Horsham' };
     }
     try {
       const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}` +
