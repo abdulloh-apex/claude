@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<title>J.A.R.V.I.S.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2333e1ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2333e1ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="top">
+  <div class="brand"><span class="dot"></span> J.A.R.V.I.S.</div>
+  <div class="clock" id="clock">--:--</div>
+  <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<main class="hud">
+  <section class="core">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <canvas id="orb" width="400" height="400"></canvas>
+    <div class="state" id="state">Standing by</div>
+  </section>
+
+  <div class="transcript" id="transcript">Hold the button, or say "Hello Jarvis", and speak.</div>
+
+  <section class="log" id="log"></section>
+
+  <section class="controls">
+    <button class="talk" id="talkBtn">
+      <span class="mic">🎙</span>
+      <span id="talkLabel">Hold to talk</span>
+    </button>
+    <label class="wake">
+      <input type="checkbox" id="wakeToggle">
+      <span>Always listen for "Hello Jarvis"</span>
+    </label>
+    <form class="typebox" id="typeForm">
+      <input id="typeInput" autocomplete="off" placeholder="Or type a command…">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<div class="panel hidden" id="panel">
+  <div class="panel-card">
+    <div class="panel-head">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="closePanel" aria-label="Close">✕</button>
+    </div>
+
+    <label>Voice
+      <select id="voiceSel"></select>
+    </label>
+    <div class="row">
+      <label>Pitch <span id="pitchVal"></span>
+        <input type="range" id="pitch" min="0.1" max="1.5" step="0.05">
+      </label>
+      <label>Speed <span id="rateVal"></span>
+        <input type="range" id="rate" min="0.6" max="1.4" step="0.05">
+      </label>
+    </div>
+    <button class="ghost" id="testVoice">Test voice</button>
+
+    <label>Your name
+      <input id="ownerInput" placeholder="Abdulloh">
+    </label>
+
+    <div class="enroll">
+      <b>Know my voice</b>
+      <p class="hint">Say three short phrases so Jarvis greets you with "Hello Abdulloh" and asks others "Who are you?". It's a fun greeting, not a lock: anyone can still use Jarvis.</p>
+      <div class="row"><button class="ghost" id="enrollBtn" type="button">Teach Jarvis my voice</button><button class="ghost danger" id="forgetVoice" type="button">Forget</button></div>
+      <div id="enrollStatus" class="hint"></div>
+    </div>
+
+    <label>What should Jarvis call you?
+      <input id="nameInput" placeholder="sir">
+    </label>
+
+    <label>City for weather (leave empty to use your location)
+      <input id="cityInput" placeholder="Horsham">
+    </label>
+
+    <label>Gemini API key (for real conversation)
+      <input id="keyInput" type="password" placeholder="Paste your key here">
+    </label>
+    <p class="hint">Get a free key at aistudio.google.com/apikey. It stays only in this browser and is never uploaded anywhere except to Google when Jarvis thinks.</p>
+
+    <button class="ghost danger" id="clearChat">Clear conversation</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
